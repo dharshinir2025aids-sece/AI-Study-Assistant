@@ -1,4 +1,5 @@
 import React from "react";
+
 import {
     BrowserRouter,
     Routes,
@@ -9,6 +10,9 @@ import {
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import StudyNotes from "./pages/StudyNotes";
+import QuizGenerator from "./pages/QuizGenerator";
+import MyScores from "./pages/MyScores";
 
 import "./App.css";
 
@@ -22,11 +26,21 @@ function App() {
     return (
         <BrowserRouter>
             <Routes>
-                <Route path="/" element={<Navigate to="/login" replace />} />
 
-                <Route path="/login" element={<Login />} />
+                <Route
+                    path="/"
+                    element={<Navigate to="/login" replace />}
+                />
 
-                <Route path="/register" element={<Register />} />
+                <Route
+                    path="/login"
+                    element={<Login />}
+                />
+
+                <Route
+                    path="/register"
+                    element={<Register />}
+                />
 
                 <Route
                     path="/dashboard"
@@ -37,7 +51,38 @@ function App() {
                     }
                 />
 
-                <Route path="*" element={<Navigate to="/login" replace />} />
+                <Route
+                    path="/study-notes"
+                    element={
+                        <ProtectedRoute>
+                            <StudyNotes />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/quiz-generator"
+                    element={
+                        <ProtectedRoute>
+                            <QuizGenerator />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/my-scores"
+                    element={
+                        <ProtectedRoute>
+                            <MyScores />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="*"
+                    element={<Navigate to="/login" replace />}
+                />
+
             </Routes>
         </BrowserRouter>
     );

@@ -1,0 +1,149 @@
+.notes-page {
+    min-height: 100vh;
+    padding: 40px;
+    background: #f4f6fb;
+}
+
+.notes-header {
+    margin-bottom: 30px;
+}
+
+.notes-header h1 {
+    font-size: 32px;
+    color: #252b48;
+    margin-bottom: 8px;
+}
+
+.notes-header p {
+    color: #777;
+    font-size: 16px;
+}
+
+.notes-form-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 750px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.notes-form-card h2,
+.notes-list h2 {
+    color: #252b48;
+    margin-bottom: 20px;
+}
+
+.notes-form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.notes-form-card input,
+.notes-form-card textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8dce8;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    font-family: Arial, sans-serif;
+}
+
+.notes-form-card input:focus,
+.notes-form-card textarea:focus {
+    border-color: #6257e8;
+}
+
+.notes-form-card textarea {
+    resize: vertical;
+}
+
+.notes-form-card button,
+.note-actions button {
+    padding: 11px 18px;
+    background: #6257e8;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.notes-form-card button:hover,
+.note-actions button:hover {
+    background: #493ed0;
+}
+
+.notes-form-card .cancel-button {
+    background: #777;
+}
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.note-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.note-card h3 {
+    color: #252b48;
+    margin-bottom: 10px;
+}
+
+.note-subject {
+    display: inline-block;
+    background: #eeeaff;
+    color: #6257e8;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.note-card p {
+    color: #666;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.note-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.note-actions .delete-button {
+    background: #e74c3c;
+}
+
+.note-actions .delete-button:hover {
+    background: #c0392b;
+}
+
+.notes-error {
+    color: #e74c3c;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+    .notes-page {
+        padding: 20px;
+    }
+
+    .notes-header h1 {
+        font-size: 26px;
+    }
+
+    .notes-form-card {
+        padding: 20px;
+    }
+}

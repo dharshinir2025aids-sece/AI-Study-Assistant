@@ -27,10 +27,49 @@ function validateQuestions(questions) {
     );
 }
 
-// AI GENERATE QUIZ FROM NOTES
+// CREATE DEMO QUESTIONS FROM STUDY NOTES
+function generateDemoQuestions(notes, numberOfQuestions) {
+    const sentences = notes
+        .split(/[.!?\n]+/)
+        .map((sentence) => sentence.trim())
+        .filter((sentence) => sentence.length > 10);
+
+    const questions = [];
+
+    for (let i = 0; i < numberOfQuestions; i++) {
+        const answer = sentences[i % sentences.length] ||
+            "Study notes are important for learning.";
+
+        const shortAnswer = answer.length > 100
+            ? answer.substring(0, 100).trim()
+            : answer;
+
+        const options = [
+            shortAnswer,
+            "This statement is not present in the notes.",
+            "None of the above.",
+            "All topics are unrelated."
+        ];
+
+        questions.push({
+            question: `Demo Question ${i + 1}: Which statement matches your study notes?`,
+            options,
+            correctAnswer: shortAnswer
+        });
+    }
+
+    return questions;
+}
+
+// GENERATE QUIZ FROM NOTES
 router.post("/generate", authMiddleware, async (req, res) => {
     try {
-        const { title, subject, notes, numberOfQuestions = 5 } = req.body;
+        const {
+            title,
+            subject,
+            notes,
+            numberOfQuestions = 5
+        } = req.body;
 
         if (
             typeof title !== "string" ||
@@ -55,15 +94,30 @@ router.post("/generate", authMiddleware, async (req, res) => {
             });
         }
 
-        const questions = await generateQuizFromNotes(
-            notes,
-            numberOfQuestions
-        );
+        let questions;
+        let mode = "ai";
 
-        if (!validateQuestions(questions)) {
-            return res.status(502).json({
-                message: "AI generated invalid quiz questions"
-            });
+        try {
+            questions = await generateQuizFromNotes(
+                notes,
+                numberOfQuestions
+            );
+
+            if (!validateQuestions(questions)) {
+                throw new Error("AI generated invalid questions");
+            }
+
+        } catch (aiError) {
+            console.error(
+                "AI unavailable. Using demo quiz:",
+                aiError.message
+            );
+
+            mode = "demo";
+            questions = generateDemoQuestions(
+                notes,
+                numberOfQuestions
+            );
         }
 
         const newQuiz = new Quiz({
@@ -76,15 +130,18 @@ router.post("/generate", authMiddleware, async (req, res) => {
         await newQuiz.save();
 
         return res.status(201).json({
-            message: "AI quiz generated successfully",
+            message: mode === "ai"
+                ? "AI quiz generated successfully"
+                : "Demo quiz generated successfully",
+            mode,
             quiz: newQuiz
         });
 
     } catch (error) {
-        console.error("AI quiz generation error:", error.message);
+        console.error("Quiz generation error:", error.message);
 
-        return res.status(503).json({
-            message: "AI quiz generation is currently unavailable"
+        return res.status(500).json({
+            message: "Unable to create quiz. Please try again."
         });
     }
 });
