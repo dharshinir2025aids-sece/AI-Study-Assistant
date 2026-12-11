@@ -15,34 +15,67 @@ function Login() {
     const [loading, setLoading] = useState(false);
 
     const handleChange = (e) => {
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value
-        });
+        const { name, value } = e.target;
+
+        setFormData((prevData) => ({
+            ...prevData,
+            [name]: value
+        }));
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
 
+        console.log("LOGIN BUTTON CLICKED");
+
         setError("");
         setLoading(true);
 
         try {
-            const response = await API.post("/auth/login", formData);
+            console.log("Sending login request...");
 
-            localStorage.setItem("token", response.data.token);
+            const response = await API.post("/auth/login", {
+                email: formData.email.trim().toLowerCase(),
+                password: formData.password
+            });
+
+            console.log("Login response received:", response.status);
+
+            const token = response.data.token;
+
+            if (!token) {
+                throw new Error("Login response did not contain an authentication token.");
+            }
+
+            localStorage.setItem("token", token);
+
             localStorage.setItem(
                 "user",
-                JSON.stringify(response.data.user)
+                JSON.stringify(response.data.user || {})
             );
 
-            navigate("/dashboard");
+            console.log("Login successful. Redirecting to dashboard...");
+
+            navigate("/dashboard", { replace: true });
 
         } catch (err) {
-            setError(
-                err.response?.data?.message ||
-                "Login failed. Please try again."
-            );
+            console.error("LOGIN ERROR:", err);
+
+            if (err.response) {
+                setError(
+                    err.response.data?.message ||
+                    `Login failed. Server returned ${err.response.status}.`
+                );
+            } else if (err.request) {
+                setError(
+                    "Unable to connect to the server. Please check the backend connection."
+                );
+            } else {
+                setError(
+                    err.message || "Login failed. Please try again."
+                );
+            }
+
         } finally {
             setLoading(false);
         }
@@ -74,33 +107,41 @@ function Login() {
                 <form onSubmit={handleSubmit}>
 
                     <div className="login-input-group">
-                        <label>Email Address</label>
+                        <label htmlFor="email">
+                            Email Address
+                        </label>
 
                         <input
+                            id="email"
                             type="email"
                             name="email"
                             placeholder="Enter your email"
                             value={formData.email}
                             onChange={handleChange}
+                            autoComplete="email"
                             required
                         />
                     </div>
 
                     <div className="login-input-group">
-                        <label>Password</label>
+                        <label htmlFor="password">
+                            Password
+                        </label>
 
                         <input
+                            id="password"
                             type="password"
                             name="password"
                             placeholder="Enter your password"
                             value={formData.password}
                             onChange={handleChange}
+                            autoComplete="current-password"
                             required
                         />
                     </div>
 
                     {error && (
-                        <p className="login-error">
+                        <p className="login-error" role="alert">
                             {error}
                         </p>
                     )}
@@ -110,7 +151,9 @@ function Login() {
                         className="login-button"
                         disabled={loading}
                     >
-                        {loading ? "Logging in..." : "Login to StudyBloom ✨"}
+                        {loading
+                            ? "Logging in..."
+                            : "Login to StudyBloom ✨"}
                     </button>
 
                 </form>
@@ -121,7 +164,9 @@ function Login() {
 
                 <p className="login-register">
                     Don't have an account?{" "}
-                    <Link to="/register">Create Account</Link>
+                    <Link to="/register">
+                        Create Account
+                    </Link>
                 </p>
 
                 <p className="login-footer">
