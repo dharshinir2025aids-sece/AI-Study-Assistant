@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import API from "../services/api";
+import "./Login.css";
 
 function Login() {
     const navigate = useNavigate();
@@ -39,7 +40,8 @@ function Login() {
 
         } catch (err) {
             setError(
-                err.response?.data?.message || "Login failed. Please try again."
+                err.response?.data?.message ||
+                "Login failed. Please try again."
             );
         } finally {
             setLoading(false);
@@ -47,41 +49,85 @@ function Login() {
     };
 
     return (
-        <div className="auth-container">
-            <div className="auth-card">
-                <h1>AI Study Assistant</h1>
-                <h2>Login</h2>
+        <div className="login-page">
+
+            <div className="login-decoration decoration-one"></div>
+            <div className="login-decoration decoration-two"></div>
+
+            <div className="login-card">
+
+                <div className="login-logo">
+                    🌷
+                </div>
+
+                <h1>StudyBloom</h1>
+
+                <p className="login-subtitle">
+                    Your little space to learn and grow ✨
+                </p>
+
+                <div className="login-welcome">
+                    <h2>Welcome Back!</h2>
+                    <p>Continue your learning journey with us.</p>
+                </div>
 
                 <form onSubmit={handleSubmit}>
-                    <input
-                        type="email"
-                        name="email"
-                        placeholder="Enter your email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                    />
 
-                    <input
-                        type="password"
-                        name="password"
-                        placeholder="Enter your password"
-                        value={formData.password}
-                        onChange={handleChange}
-                        required
-                    />
+                    <div className="login-input-group">
+                        <label>Email Address</label>
 
-                    {error && <p className="error-message">{error}</p>}
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
 
-                    <button type="submit" disabled={loading}>
-                        {loading ? "Logging in..." : "Login"}
+                    <div className="login-input-group">
+                        <label>Password</label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            value={formData.password}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+
+                    {error && (
+                        <p className="login-error">
+                            {error}
+                        </p>
+                    )}
+
+                    <button
+                        type="submit"
+                        className="login-button"
+                        disabled={loading}
+                    >
+                        {loading ? "Logging in..." : "Login to StudyBloom ✨"}
                     </button>
+
                 </form>
 
-                <p>
+                <div className="login-divider">
+                    <span>New to StudyBloom?</span>
+                </div>
+
+                <p className="login-register">
                     Don't have an account?{" "}
-                    <Link to="/register">Register here</Link>
+                    <Link to="/register">Create Account</Link>
                 </p>
+
+                <p className="login-footer">
+                    Made for curious minds 💜
+                </p>
+
             </div>
         </div>
     );

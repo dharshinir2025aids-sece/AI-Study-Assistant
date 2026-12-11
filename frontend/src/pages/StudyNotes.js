@@ -1,19 +1,20 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import API from "../services/api";
 import "./StudyNotes.css";
 
 function StudyNotes() {
+    const navigate = useNavigate();
+
     const [notes, setNotes] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
-
-    const [formData, setFormData] = useState({
-        title: "",
-        subject: "",
-        content: ""
-    });
-
+    const [title, setTitle] = useState("");
+    const [subject, setSubject] = useState("");
+    const [content, setContent] = useState("");
     const [editingId, setEditingId] = useState(null);
+    const [loading, setLoading] = useState(false);
+    const [fetching, setFetching] = useState(true);
+    const [error, setError] = useState("");
+    const [success, setSuccess] = useState("");
 
     useEffect(() => {
         fetchNotes();
@@ -21,65 +22,69 @@ function StudyNotes() {
 
     const fetchNotes = async () => {
         try {
-            setLoading(true);
-
             const response = await API.get("/notes");
-
             setNotes(response.data.notes || []);
+        } catch (err) {
+            setError("Unable to load notes. Please try again.");
+        } finally {
+            setFetching(false);
+        }
+    };
+
+    const resetForm = () => {
+        setTitle("");
+        setSubject("");
+        setContent("");
+        setEditingId(null);
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        if (!title.trim() || !subject.trim() || !content.trim()) {
+            setError("Please fill in all fields.");
+            return;
+        }
+
+        try {
+            setLoading(true);
             setError("");
+            setSuccess("");
+
+            const noteData = {
+                title: title.trim(),
+                subject: subject.trim(),
+                content: content.trim()
+            };
+
+            if (editingId) {
+                await API.put(`/notes/${editingId}`, noteData);
+                setSuccess("Your note has been updated successfully! ✨");
+            } else {
+                await API.post("/notes", noteData);
+                setSuccess("Your new study note has been saved! 📚");
+            }
+
+            resetForm();
+            await fetchNotes();
 
         } catch (err) {
             setError(
-                err.response?.data?.message || "Unable to load notes"
+                err.response?.data?.message ||
+                "Unable to save note. Please try again."
             );
         } finally {
             setLoading(false);
         }
     };
 
-    const handleChange = (e) => {
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value
-        });
-    };
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-
-        try {
-            if (editingId) {
-                await API.put(`/notes/${editingId}`, formData);
-                alert("Note updated successfully!");
-            } else {
-                await API.post("/notes", formData);
-                alert("Note created successfully!");
-            }
-
-            setFormData({
-                title: "",
-                subject: "",
-                content: ""
-            });
-
-            setEditingId(null);
-            fetchNotes();
-
-        } catch (err) {
-            setError(
-                err.response?.data?.message || "Unable to save note"
-            );
-        }
-    };
-
     const handleEdit = (note) => {
+        setTitle(note.title);
+        setSubject(note.subject);
+        setContent(note.content);
         setEditingId(note._id);
-
-        setFormData({
-            title: note.title,
-            subject: note.subject,
-            content: note.content
-        });
+        setError("");
+        setSuccess("");
 
         window.scrollTo({
             top: 0,
@@ -96,143 +101,222 @@ function StudyNotes() {
 
         try {
             await API.delete(`/notes/${id}`);
+            setSuccess("Note deleted successfully!");
+            setError("");
 
-            alert("Note deleted successfully!");
+            if (editingId === id) {
+                resetForm();
+            }
 
-            fetchNotes();
+            await fetchNotes();
 
         } catch (err) {
-            setError(
-                err.response?.data?.message || "Unable to delete note"
-            );
+            setError("Unable to delete note. Please try again.");
         }
-    };
-
-    const handleCancel = () => {
-        setEditingId(null);
-
-        setFormData({
-            title: "",
-            subject: "",
-            content: ""
-        });
     };
 
     return (
         <div className="notes-page">
 
-            <div className="notes-header">
-                <h1>Study Notes</h1>
-                <p>Create, manage and organize your study materials.</p>
-            </div>
+            <nav className="notes-navbar">
+                <div className="notes-brand">
+                    <span>✿</span>
+                    StudyBloom
+                </div>
 
-            <div className="notes-form-card">
+                <button
+                    className="notes-dashboard-btn"
+                    onClick={() => navigate("/dashboard")}
+                >
+                    ← Dashboard
+                </button>
+            </nav>
 
-                <h2>
-                    {editingId ? "Update Note" : "Create New Note"}
-                </h2>
+            <main className="notes-main">
 
-                <form onSubmit={handleSubmit}>
+                <section className="notes-heading">
+                    <span className="notes-tag">
+                        YOUR LITTLE STUDY CORNER 🌷
+                    </span>
 
-                    <input
-                        type="text"
-                        name="title"
-                        placeholder="Enter note title"
-                        value={formData.title}
-                        onChange={handleChange}
-                        required
-                    />
+                    <h1>
+                        Organize your
+                        <span> learning!</span>
+                    </h1>
 
-                    <input
-                        type="text"
-                        name="subject"
-                        placeholder="Enter subject"
-                        value={formData.subject}
-                        onChange={handleChange}
-                        required
-                    />
+                    <p>
+                        Write your thoughts, save your lessons and
+                        keep all your study notes in one place.
+                    </p>
+                </section>
 
-                    <textarea
-                        name="content"
-                        placeholder="Write your study notes here..."
-                        value={formData.content}
-                        onChange={handleChange}
-                        rows="7"
-                        required
-                    />
+                <section className="notes-form-card">
 
-                    <button type="submit">
-                        {editingId ? "Update Note" : "Save Note"}
-                    </button>
+                    <div className="notes-form-heading">
+                        <div className="notes-icon">📚</div>
 
-                    {editingId && (
-                        <button
-                            type="button"
-                            className="cancel-button"
-                            onClick={handleCancel}
-                        >
-                            Cancel
-                        </button>
-                    )}
+                        <div>
+                            <h2>
+                                {editingId ? "Edit Your Note" : "Create New Note"}
+                            </h2>
 
-                </form>
-            </div>
-
-            {error && (
-                <p className="notes-error">{error}</p>
-            )}
-
-            <div className="notes-list">
-
-                <h2>My Notes</h2>
-
-                {loading ? (
-                    <p>Loading notes...</p>
-                ) : notes.length === 0 ? (
-                    <p>No notes available. Create your first note!</p>
-                ) : (
-
-                    <div className="notes-grid">
-
-                        {notes.map((note) => (
-
-                            <div className="note-card" key={note._id}>
-
-                                <h3>{note.title}</h3>
-
-                                <span className="note-subject">
-                                    {note.subject}
-                                </span>
-
-                                <p>{note.content}</p>
-
-                                <div className="note-actions">
-
-                                    <button
-                                        onClick={() => handleEdit(note)}
-                                    >
-                                        Edit
-                                    </button>
-
-                                    <button
-                                        className="delete-button"
-                                        onClick={() => handleDelete(note._id)}
-                                    >
-                                        Delete
-                                    </button>
-
-                                </div>
-
-                            </div>
-
-                        ))}
-
+                            <p>
+                                Every little note brings you closer to your goals!
+                            </p>
+                        </div>
                     </div>
 
-                )}
+                    <form onSubmit={handleSubmit}>
 
-            </div>
+                        <label>📝 Note Title</label>
 
+                        <input
+                            type="text"
+                            placeholder="Example: Python Basics"
+                            value={title}
+                            onChange={(e) => setTitle(e.target.value)}
+                        />
+
+                        <label>📖 Subject</label>
+
+                        <input
+                            type="text"
+                            placeholder="Example: Computer Science"
+                            value={subject}
+                            onChange={(e) => setSubject(e.target.value)}
+                        />
+
+                        <label>💭 Your Study Content</label>
+
+                        <textarea
+                            rows="6"
+                            placeholder="Write your study notes here..."
+                            value={content}
+                            onChange={(e) => setContent(e.target.value)}
+                        />
+
+                        {error && (
+                            <div className="notes-error">
+                                {error}
+                            </div>
+                        )}
+
+                        {success && (
+                            <div className="notes-success">
+                                {success}
+                            </div>
+                        )}
+
+                        <div className="notes-form-buttons">
+
+                            <button
+                                type="submit"
+                                className="notes-save-btn"
+                                disabled={loading}
+                            >
+                                {loading
+                                    ? "Saving..."
+                                    : editingId
+                                        ? "Update Note ✨"
+                                        : "Save My Note ✨"}
+                            </button>
+
+                            {editingId && (
+                                <button
+                                    type="button"
+                                    className="notes-cancel-btn"
+                                    onClick={resetForm}
+                                >
+                                    Cancel
+                                </button>
+                            )}
+
+                        </div>
+
+                    </form>
+                </section>
+
+                <section className="notes-list-section">
+
+                    <div className="notes-list-heading">
+                        <div>
+                            <h2>My Study Notes 🌸</h2>
+                            <p>Your saved learning materials.</p>
+                        </div>
+
+                        <span className="notes-count">
+                            {notes.length} Notes
+                        </span>
+                    </div>
+
+                    {fetching && (
+                        <p className="notes-message">Loading your notes...</p>
+                    )}
+
+                    {!fetching && notes.length === 0 && (
+                        <div className="notes-empty">
+                            <div>🌷</div>
+                            <h3>Your notebook is waiting!</h3>
+                            <p>Create your first study note above.</p>
+                        </div>
+                    )}
+
+                    {!fetching && notes.length > 0 && (
+                        <div className="notes-grid">
+
+                            {notes.map((note) => (
+                                <article
+                                    className="notes-item"
+                                    key={note._id}
+                                >
+
+                                    <div className="notes-item-top">
+                                        <span className="notes-subject">
+                                            {note.subject}
+                                        </span>
+
+                                        <span className="notes-book-icon">
+                                            📒
+                                        </span>
+                                    </div>
+
+                                    <h3>{note.title}</h3>
+
+                                    <p className="notes-content">
+                                        {note.content}
+                                    </p>
+
+                                    <div className="notes-item-actions">
+
+                                        <button
+                                            className="notes-edit-btn"
+                                            onClick={() => handleEdit(note)}
+                                        >
+                                            ✏️ Edit
+                                        </button>
+
+                                        <button
+                                            className="notes-delete-btn"
+                                            onClick={() => handleDelete(note._id)}
+                                        >
+                                            🗑 Delete
+                                        </button>
+
+                                    </div>
+
+                                </article>
+                            ))}
+
+                        </div>
+                    )}
+
+                </section>
+
+                <footer className="notes-footer">
+                    Small notes, big dreams! Keep learning 💜
+                </footer>
+
+            </main>
         </div>
     );
 }

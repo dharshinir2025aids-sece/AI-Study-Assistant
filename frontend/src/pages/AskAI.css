@@ -1,0 +1,293 @@
+.askai-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8f3ff, #fff1f5, #f0f4ff);
+    font-family: "Segoe UI", sans-serif;
+    color: #35264f;
+}
+
+.askai-navbar {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 3px 20px rgba(100, 70, 130, 0.06);
+}
+
+.askai-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: 800;
+    color: #7650b5;
+}
+
+.askai-logo {
+    font-size: 30px;
+    color: #d77ab1;
+}
+
+.askai-dashboard-btn {
+    border: 1px solid #e5d6fa;
+    background: #f7f0ff;
+    color: #7650b5;
+    padding: 11px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.askai-dashboard-btn:hover {
+    background: #7650b5;
+    color: white;
+}
+
+.askai-main {
+    max-width: 850px;
+    margin: auto;
+    padding: 55px 20px 30px;
+}
+
+.askai-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.askai-tag {
+    display: inline-block;
+    background: #eee3ff;
+    color: #8055b9;
+    padding: 9px 17px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.askai-heading h1 {
+    font-size: 43px;
+    line-height: 1.15;
+    margin: 4px 0;
+    font-weight: 800;
+}
+
+.askai-gradient-text {
+    background: linear-gradient(90deg, #9b65d3, #e17fae);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.askai-heading p {
+    color: #81748e;
+    font-size: 15px;
+    margin-top: 15px;
+}
+
+.askai-card {
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 12px 40px rgba(105, 73, 145, 0.10);
+    border: 1px solid #f0e7fa;
+}
+
+.askai-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #f1eafa;
+}
+
+.askai-bot-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f0e5ff;
+    border-radius: 18px;
+    font-size: 30px;
+}
+
+.askai-card-heading h2 {
+    font-size: 21px;
+    margin: 0 0 5px;
+    color: #493568;
+}
+
+.askai-card-heading p {
+    margin: 0;
+    color: #9689a3;
+    font-size: 13px;
+}
+
+.askai-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 22px 0 10px;
+    color: #58436f;
+}
+
+.askai-select,
+.askai-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    border: 1px solid #e7d9f4;
+    background: #fcfaff;
+    border-radius: 13px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #443453;
+    outline: none;
+    transition: 0.2s;
+}
+
+.askai-select:focus,
+.askai-textarea:focus {
+    border-color: #a77bd7;
+    box-shadow: 0 0 0 3px rgba(167, 123, 215, 0.12);
+}
+
+.askai-textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.askai-primary-btn {
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(100deg, #9462cb, #d77eae);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.askai-primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(150, 95, 190, 0.25);
+}
+
+.askai-primary-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.askai-error {
+    background: #fff0f1;
+    color: #c44c66;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.askai-thinking {
+    margin-top: 22px;
+    padding: 16px;
+    border-radius: 13px;
+    background: #f8f1ff;
+    color: #8055b9;
+    text-align: center;
+    font-weight: 600;
+}
+
+.askai-thinking span {
+    margin-right: 8px;
+}
+
+.askai-answer {
+    margin-top: 30px;
+    padding: 25px;
+    background: linear-gradient(135deg, #f8f1ff, #fff3f8);
+    border: 1px solid #eddef8;
+    border-radius: 18px;
+}
+
+.askai-answer-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.askai-answer-title span {
+    font-size: 25px;
+}
+
+.askai-answer-title h3 {
+    margin: 0;
+    color: #65448d;
+}
+
+.askai-answer-text {
+    white-space: pre-wrap;
+    line-height: 1.8;
+    font-size: 15px;
+    color: #574b64;
+}
+
+.askai-answer-footer {
+    color: #a477ad;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.askai-empty {
+    text-align: center;
+    padding: 35px 10px;
+}
+
+.askai-empty-icon {
+    font-size: 45px;
+}
+
+.askai-empty h3 {
+    color: #65448d;
+}
+
+.askai-empty p {
+    color: #8d8099;
+    margin-bottom: 20px;
+}
+
+.askai-footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #9b8ca8;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .askai-navbar {
+        padding: 0 5%;
+    }
+
+    .askai-main {
+        padding: 35px 15px;
+    }
+
+    .askai-heading h1 {
+        font-size: 32px;
+    }
+
+    .askai-card {
+        padding: 22px 17px;
+    }
+
+    .askai-brand {
+        font-size: 19px;
+    }
+}

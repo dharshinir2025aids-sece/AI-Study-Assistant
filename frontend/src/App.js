@@ -13,6 +13,7 @@ import Dashboard from "./pages/Dashboard";
 import StudyNotes from "./pages/StudyNotes";
 import QuizGenerator from "./pages/QuizGenerator";
 import MyScores from "./pages/MyScores";
+import AskAI from "./pages/AskAI";
 
 import "./App.css";
 
@@ -74,6 +75,15 @@ function App() {
                     element={
                         <ProtectedRoute>
                             <MyScores />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/ask-ai"
+                    element={
+                        <ProtectedRoute>
+                            <AskAI />
                         </ProtectedRoute>
                     }
                 />

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import API from "../services/api";
+import "./Register.css";
 
 function Register() {
     const navigate = useNavigate();
@@ -37,6 +38,7 @@ function Register() {
 
         try {
             await API.post("/auth/register", formData);
+
             setSuccess("Registration successful! Redirecting to login...");
 
             setTimeout(() => {
@@ -54,52 +56,103 @@ function Register() {
     };
 
     return (
-        <div className="auth-container">
-            <div className="auth-card">
-                <h1>AI Study Assistant</h1>
-                <h2>Create Account</h2>
+        <div className="register-page">
+
+            <div className="register-decoration register-decoration-one"></div>
+            <div className="register-decoration register-decoration-two"></div>
+
+            <div className="register-card">
+
+                <div className="register-logo">
+                    🌸
+                </div>
+
+                <h1>StudyBloom</h1>
+
+                <p className="register-subtitle">
+                    Start your beautiful learning journey ✨
+                </p>
+
+                <div className="register-welcome">
+                    <h2>Create Your Account</h2>
+                    <p>Join StudyBloom and make learning fun!</p>
+                </div>
 
                 <form onSubmit={handleSubmit}>
-                    <input
-                        type="text"
-                        name="name"
-                        placeholder="Enter your name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        required
-                    />
 
-                    <input
-                        type="email"
-                        name="email"
-                        placeholder="Enter your email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                    />
+                    <div className="register-input-group">
+                        <label>Full Name</label>
 
-                    <input
-                        type="password"
-                        name="password"
-                        placeholder="Create password (minimum 8 characters)"
-                        value={formData.password}
-                        onChange={handleChange}
-                        minLength="8"
-                        required
-                    />
+                        <input
+                            type="text"
+                            name="name"
+                            placeholder="Enter your name"
+                            value={formData.name}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
 
-                    {error && <p className="error-message">{error}</p>}
-                    {success && <p className="success-message">{success}</p>}
+                    <div className="register-input-group">
+                        <label>Email Address</label>
 
-                    <button type="submit" disabled={loading}>
-                        {loading ? "Creating account..." : "Register"}
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+
+                    <div className="register-input-group">
+                        <label>Password</label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            placeholder="Create password (minimum 8 characters)"
+                            value={formData.password}
+                            onChange={handleChange}
+                            minLength="8"
+                            required
+                        />
+
+                        <small>Password must contain at least 8 characters.</small>
+                    </div>
+
+                    {error && (
+                        <p className="register-error">{error}</p>
+                    )}
+
+                    {success && (
+                        <p className="register-success">{success}</p>
+                    )}
+
+                    <button
+                        type="submit"
+                        className="register-button"
+                        disabled={loading}
+                    >
+                        {loading ? "Creating account..." : "Create Account ✨"}
                     </button>
+
                 </form>
 
-                <p>
+                <div className="register-divider">
+                    <span>Already a member?</span>
+                </div>
+
+                <p className="register-login">
                     Already have an account?{" "}
                     <Link to="/login">Login here</Link>
                 </p>
+
+                <p className="register-footer">
+                    Made for curious minds 💜
+                </p>
+
             </div>
         </div>
     );
